@@ -1,0 +1,8 @@
+{"timestamp":"2026-12-29T13:40:00Z","type":"session_meta","payload":{"cwd":"/demo/Sidepin","id":"4a59a200-b403-4508-90f1-100000000001","model_provider":"openai","git":{"branch":"main"},"cli_version":"0.180.0"}}
+{"timestamp":"2026-12-29T13:41:00Z","type":"turn_context","payload":{"model":"gpt-5.4","effort":"high","approval_policy":"on-request","sandbox_policy":{"type":"workspace-write"}}}
+{"timestamp":"2026-12-29T13:41:03Z","type":"event_msg","payload":{"type":"task_started"}}
+{"timestamp":"2026-12-29T13:42:01Z","type":"response_item","payload":{"type":"function_call","name":"update_plan","arguments":"{\"plan\":[{\"status\":\"completed\"},{\"status\":\"completed\"},{\"status\":\"in_progress\"},{\"status\":\"pending\"}]}"}}
+{"type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Inspect the synthetic dashboard."}]}}
+{"type":"response_item","payload":{"type":"function_call_output","output":"Synthetic readings are available for the local demo. The dashboard is ready."}}
+{"type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"The monitor is connected."}]}}
+{"timestamp":"2026-12-29T13:42:08Z","type":"event_msg","payload":{"type":"token_count","info":{"model_context_window":256000,"last_token_usage":{"total_tokens":94720,"input_tokens":90240,"cached_input_tokens":73216,"output_tokens":4480},"total_token_usage":{"total_tokens":193412,"input_tokens":171212,"output_tokens":22200}},"rate_limits":{"limit_id":"codex","primary":{"window_minutes":300,"used_percent":22,"resets_at":1798558200},"secondary":{"window_minutes":10080,"used_percent":8,"resets_at":1798934400}}}}
