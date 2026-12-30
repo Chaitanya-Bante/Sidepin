@@ -1,0 +1,9 @@
+{
+  "id": "digital-design-canon-shareware-installer-screens-hero",
+  "name": "Shareware Installer",
+  "css": "theme.css",
+  "scene": "alpine.svg",
+  "icon": "mountain.svg",
+  "screens": [],
+  "layout": "sidebar"
+}
