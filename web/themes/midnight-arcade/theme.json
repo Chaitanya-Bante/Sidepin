@@ -1,0 +1,14 @@
+{
+  "id": "midnight-arcade",
+  "name": "Midnight Arcade",
+  "css": "theme.css",
+  "icon": "satellite.svg",
+  "scene": "room.svg",
+  "fonts": ["pixel.woff2"],
+  "screens": [
+    [54, 56, 51, 36],
+    [126, 37, 70, 51],
+    [217, 56, 51, 36]
+  ],
+  "layout": "cabinets"
+}

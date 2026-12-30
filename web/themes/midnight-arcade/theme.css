@@ -1,0 +1,268 @@
+@font-face {
+  font-family: Arcade;
+  src: url(pixel.woff2);
+}
+:root {
+  --pixel: Arcade, monospace;
+  --cyan: #38c6ff;
+  --gold: #ffd330;
+  --lime: #86e43b;
+  --violet: #b087ff;
+  --pink: #ff70cc;
+  --line: #184680;
+}
+.fx #room:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 3px, #0001 3px 4px);
+}
+.fx #scene {
+  filter: drop-shadow(0 0 8px #4322bb55);
+}
+.fx #room b {
+  text-shadow: 0 0 7px currentColor;
+}
+
+/* Stepped controls and instrument markings */
+header button {
+  background: transparent;
+  border-color: transparent;
+}
+#monitor {
+  background: #092041;
+  box-shadow: inset 0 -3px var(--cyan);
+  border-color: transparent;
+}
+.primary,
+#collapse,
+nav button,
+#monitor {
+  clip-path: polygon(
+    0 5px,
+    5px 5px,
+    5px 0,
+    calc(100% - 5px) 0,
+    calc(100% - 5px) 5px,
+    100% 5px,
+    100% calc(100% - 5px),
+    calc(100% - 5px) calc(100% - 5px),
+    calc(100% - 5px) 100%,
+    5px 100%,
+    5px calc(100% - 5px),
+    0 calc(100% - 5px)
+  );
+}
+button:focus-visible {
+  outline-offset: -4px;
+}
+.primary:focus-visible,
+#pin:focus-visible {
+  outline-color: #070b15;
+}
+#collapse,
+nav button {
+  background: #10244a;
+  box-shadow: inset 0 -3px #225497;
+}
+.meter i {
+  transform-origin: bottom;
+}
+.meter i.on {
+  box-shadow:
+    inset 0 3px #ffffff45,
+    inset 0 -4px #24440855;
+}
+aside > div {
+  position: relative;
+}
+aside > div:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border: solid #3989c8;
+  border-width: 2px 2px 0 0;
+}
+aside h2:before {
+  width: 16px;
+  height: 14px;
+  box-shadow: none;
+}
+#session h2:before {
+  clip-path: polygon(
+    0 0,
+    41% 0,
+    41% 16%,
+    100% 16%,
+    100% 35%,
+    0 35%,
+    0 46%,
+    100% 46%,
+    100% 100%,
+    0 100%
+  );
+}
+#tokens h2:before {
+  clip-path: polygon(
+    0 55%,
+    25% 55%,
+    25% 100%,
+    38% 100%,
+    38% 25%,
+    63% 25%,
+    63% 100%,
+    75% 100%,
+    75% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+#limits h2:before {
+  clip-path: polygon(
+    5% 0,
+    95% 0,
+    95% 20%,
+    80% 20%,
+    80% 39%,
+    63% 39%,
+    63% 60%,
+    80% 60%,
+    80% 80%,
+    95% 80%,
+    95% 100%,
+    5% 100%,
+    5% 80%,
+    20% 80%,
+    20% 60%,
+    37% 60%,
+    37% 39%,
+    20% 39%,
+    20% 20%,
+    5% 20%
+  );
+}
+#task h2:before {
+  clip-path: polygon(
+    0 40%,
+    20% 40%,
+    20% 58%,
+    40% 58%,
+    40% 40%,
+    60% 40%,
+    60% 20%,
+    80% 20%,
+    80% 0,
+    100% 0,
+    100% 40%,
+    80% 40%,
+    80% 60%,
+    60% 60%,
+    60% 80%,
+    40% 80%,
+    40% 100%,
+    20% 100%,
+    20% 80%,
+    0 80%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  #drawer[open] {
+    animation: slide-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  dialog[open]::backdrop {
+    animation: shade 160ms ease-out;
+  }
+  #room button:is(:hover, :focus-visible) img {
+    animation: receive 320ms steps(4);
+  }
+  button {
+    transition:
+      background-color 120ms,
+      border-color 120ms;
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(80px);
+  }
+}
+@keyframes shade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes receive {
+  50% {
+    transform: translateY(-12%) rotate(9deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active {
+    transform: none;
+  }
+  #drawer[open] {
+    animation: none;
+  }
+}
+
+/* Independent of task state. Only the sprites move, never the readings. */
+@media (prefers-reduced-motion: no-preference) {
+  .arcade-motion:not(:has(dialog[open])) :is(.brand, #room button) img {
+    animation: orbit 4.8s steps(6, end) infinite;
+  }
+  .arcade-motion:not(:has(dialog[open])) #room button img {
+    animation-duration: 3.6s;
+    animation-delay: -1.2s;
+  }
+  .arcade-motion:not(:has(dialog[open]))
+    #room
+    button:is(:hover, :focus-visible)
+    img {
+    animation: receive 320ms steps(4);
+  }
+  .arcade-motion:not(:has(dialog[open]))
+    #room
+    button[data-target="session"]::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    top: 21%;
+    left: 15%;
+    background: #91eaff;
+    box-shadow:
+      0.6cqw 2cqw #428bff,
+      14cqw 1cqw #91eaff,
+      15cqw -0.5cqw #428bff;
+    animation: starlight 2.8s steps(5, end) infinite alternate;
+    pointer-events: none;
+  }
+}
+@keyframes orbit {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 5% -8%;
+  }
+  50% {
+    translate: 0 0;
+  }
+  75% {
+    translate: -5% 8%;
+  }
+}
+@keyframes starlight {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
