@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Sidepin • Codex monitor</title>
+  <link rel="stylesheet" href="layout.css" /><link
+    rel="icon"
+    href="themes/midnight-arcade/satellite.svg"
+  />
+  <body>
+    <main>
+      <div id="landscape" aria-hidden="true" hidden>
+        <img alt="" />
+        <div class="birds"></div>
+        <div class="ripples"></div>
+      </div>
+      <header>
+        <div class="brand">
+          <img src="themes/midnight-arcade/satellite.svg" alt="" />
+          <div>SIDEPIN<small>CODEX MONITOR</small></div>
+        </div>
+        <button id="monitor">Monitor</button
+        ><button class="edit">Customize</button>
+        <label class="themePicker"
+          >Theme
+          <select id="theme" aria-label="Theme"></select
+        ></label>
+        <strong id="demo"></strong>
+        <div role="status" id="connection"></div>
+      </header>
+      <section aria-label="Session overview">
+        <article>
+          <div id="shareTitle" hidden>
+            <div id="workspace"></div>
+            <div id="lifecycle"></div>
+          </div>
+          <div
+            id="headline"
+            tabindex="-1"
+            role="group"
+            aria-label="Remaining capacity"
+          >
+            <div class="gauge contextGauge">
+              <h1>Context left</h1>
+              <div class="reading" id="metric"></div>
+              <div class="meter" id="meter" aria-hidden="true"></div>
+              <div class="caption" id="pair"></div>
+            </div>
+            <div class="gauge fiveGauge">
+              <h1>5-hour limit</h1>
+              <div class="reading" id="fiveValue"></div>
+              <div class="meter" id="fiveMeter" aria-hidden="true"></div>
+              <div class="caption" id="fiveCaption"></div>
+            </div>
+            <div class="gauge weekGauge">
+              <h1>Weekly limit</h1>
+              <div class="reading" id="weekValue"></div>
+              <div class="meter" id="weekMeter" aria-hidden="true"></div>
+              <div class="caption" id="weekCaption"></div>
+            </div>
+          </div>
+          <div class="modelLine">
+            <div id="model"></div>
+            <button id="breakdown" aria-haspopup="dialog">
+              Context breakdown
+            </button>
+          </div>
+          <button class="edit primary">Customize</button>
+          <button id="collapse">Compact view</button>
+        </article>
+        <div id="room">
+          <img alt="" id="scene" />
+          <button data-target="five" aria-label="Five-hour limit details">
+            5H<b id="left"></b>
+          </button>
+          <button
+            data-target="session"
+            aria-label="Pinned session and last task event"
+          >
+            <img src="themes/midnight-arcade/satellite.svg" alt="" /><b
+              id="center"
+            ></b>
+          </button>
+          <button data-target="week" aria-label="Weekly limit details">
+            WEEK<b id="right"></b>
+          </button>
+        </div>
+      </section>
+      <nav aria-label="Status line">
+        <div
+          id="rail"
+          role="group"
+          aria-label="Selected readings"
+          tabindex="0"
+        ></div>
+        <button class="edit">Customize</button>
+      </nav>
+      <aside>
+        <div id="session" tabindex="-1"><h2>Session</h2></div>
+        <div id="tokens"><h2>Tokens</h2></div>
+        <div id="limits">
+          <h2>Limits</h2>
+          <div tabindex="-1" id="five"></div>
+          <div tabindex="-1" id="week"></div>
+        </div>
+        <div id="task">
+          <h2>Task</h2>
+          <progress hidden aria-label="Completed plan steps"></progress>
+        </div>
+      </aside>
+      <footer>
+        <button id="pin"></button>
+        <div id="fresh"></div>
+      </footer>
+    </main>
+    <dialog id="contextDialog" aria-labelledby="contextTitle">
+      <h2 id="contextTitle">Context breakdown</h2>
+      <p id="windowCaption"></p>
+      <div id="windowGrid" aria-hidden="true"></div>
+      <div id="windowRows"></div>
+      <h3>Recorded text by source</h3>
+      <div id="sources"></div>
+      <p id="coverage"></p>
+      <form method="dialog"><button class="primary">Close</button></form>
+    </dialog>
+    <dialog id="details" aria-label="Pinned session">
+      <h2>Pinned session</h2>
+      <p id="identity"></p>
+      <details>
+        <summary>Reveal paths</summary>
+        <p id="paths"></p>
+      </details>
+      <p>
+        To change sessions, stop the helper with Ctrl+C and run
+        <code>python3 sidepin.py --choose</code>.
+      </p>
+      <button id="close">Close</button>
+    </dialog>
+    <dialog id="drawer" aria-label="Customize status line">
+      <h2>Customize</h2>
+      <p>
+        Choose fields for the status line and compact view. The monitor keeps
+        its fixed readings.
+      </p>
+      <div
+        aria-label="Status line preview"
+        role="group"
+        id="preview"
+        tabindex="0"
+      ></div>
+      <div id="filters">
+        <input
+          id="search"
+          type="search"
+          placeholder="Search fields"
+          aria-label="Search fields"
+        /><select aria-label="Group" id="group"></select>
+      </div>
+      <div>
+        <button id="all">All</button> <button id="none">None</button>
+        <span role="status" id="count"></span>
+      </div>
+      <div id="choices"></div>
+      <div class="appearance">
+        <label><input type="checkbox" id="colors" />Use theme colors</label>
+        <label><input type="checkbox" id="effects" />CRT effects</label>
+        <label><input type="checkbox" id="motion" />Continuous motion</label>
+      </div>
+      <div class="actions">
+        <button id="defaults">Restore defaults</button>
+        <button id="cancel">Cancel</button>
+        <button class="primary" id="save">Save</button>
+      </div>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
