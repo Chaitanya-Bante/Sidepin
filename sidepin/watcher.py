@@ -1,6 +1,7 @@
 """One directory watch and a bounded binary JSONL tail."""
 
 from datetime import datetime, timedelta
+import sys
 import ctypes, os, select, stat, struct, time
 from .reducer import Reducer
 
@@ -12,7 +13,7 @@ def validate(path):
     if (
         path.suffix != ".jsonl"
         or not stat.S_ISREG(s.st_mode)
-        or s.st_uid != os.getuid()
+        or (os.name != "nt" and s.st_uid != os.getuid())
     ):
         raise ValueError("Select an owned regular .jsonl file (no symlinks)")
     return s
@@ -34,12 +35,12 @@ class Reader:
 
     def snapshot(self):
         try:
-            validate(self.path)
+            initial = validate(self.path)
             with os.fdopen(
-                os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb"
+                os.open(self.path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)), "rb"
             ) as f:
                 s = os.fstat(f.fileno())
-                if not stat.S_ISREG(s.st_mode) or s.st_uid != os.getuid():
+                if not stat.S_ISREG(s.st_mode) or not os.path.samestat(initial, s):
                     raise ValueError
                 identity = s.st_dev, s.st_ino
                 f.seek(self.offset - len(self.anchor))
@@ -107,6 +108,19 @@ class Reader:
 
 
 def watch(reader, publish):
+    if sys.platform != "linux":
+        previous = None
+        while True:
+            try:
+                s = reader.path.lstat()
+                signature = (s.st_dev, s.st_ino, s.st_mtime_ns, s.st_size)
+            except OSError:
+                signature = ()
+            if signature != previous:
+                snapshot = reader.snapshot()
+                publish(snapshot)
+                previous = signature if snapshot["writer"] != "File unavailable · historical" else None
+            time.sleep(0.5)
     libc = ctypes.CDLL(None, use_errno=True)
     fd = libc.inotify_init1(os.O_CLOEXEC | os.O_NONBLOCK)
     if fd < 0:
