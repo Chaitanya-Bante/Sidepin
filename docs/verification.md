@@ -46,3 +46,9 @@ Desktop reconnected to the pinned session after refresh and displayed all three 
 ## Theme selection
 
 Desktop reconnected on the same port after a helper restart. Selecting Shareware Installer in the live tab retained the thread pin and the token count advanced. Chrome verified one stream across theme changes, persisted selection on reload, keyboard switching, compact mode, dialogs, and reduced motion. Four continuous CSS animations (bird movement and wing motion, reflections and logo lighting) stopped with reduced motion. Reviewed synthetic captures at [1440](installer-1440.png), [1024](installer-1024.png), [600](installer-600.png) and [360](installer-360.png) pixels. All 18 unit tests passed, including local theme asset access. CPU and frame rate have not been remeasured for this theme.
+
+## Desktop launcher
+
+The Linux graphical smoke test invoked Try demo, read a synthetic snapshot over the authenticated link, confirmed Open monitor reused that address, then invoked Stop and quit. Browser dispatch was simulated for that test. The bundled self-test checks local resources, demo reduction and loopback binding. It does not validate native OS launch policies or every display configuration.
+
+The release pipeline targets Linux x64, Windows x64 and both Mac architectures. The downloadable archives are unsigned. A successful build on a hosted runner does not certify the GUI on every consumer machine.
